@@ -1,6 +1,25 @@
 # ErgoDox Infinity I2C/UART IRQ Priority Fix
 
 Investigation and fix for the right-half disconnect issue on ErgoDox Infinity keyboards in modern QMK versions.
+n## About This Project
+
+This project investigates and documents the root cause of right-half disconnects on the ErgoDox Infinity in modern QMK versions.
+
+**IMPORTANT UPDATE (May 2026):** The actual root cause turned out to be different than initially suspected. Rather than an I2C/UART IRQ priority conflict, the issue is a **ChibiOS Kinetis USB driver crash** that has been fixed by Hydra in QMK PR #25963 and ChibiOS-Contrib PR #432.
+
+**Status:** Investigation archived. Root cause identified and fixed upstream.
+
+**What changed:**
+- Previous hypothesis: IRQ priority conflict (I2C and UART at same priority)
+- Actual cause: USB ISR crash in ChibiOS driver
+- Solution: Applied via Hydra PRs (see ergodox-firmware for details)
+
+**This repository now serves as:**
+- Historical record of the investigation
+- Reference for debugging similar Kinetis USB issues
+- Testing framework for USB stability verification
+
+**For active firmware:** See [ergodox-firmware](https://github.com/bsohm2/ergodox-firmware) which includes the fixes.
 
 ## Problem Statement
 
